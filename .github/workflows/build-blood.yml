@@ -1,0 +1,49 @@
+name: Build Blood Wasm & Deploy Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install wasm-ld
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lld curl
+      - name: Build Blood Wasm
+        continue-on-error: true
+        run: |
+          curl -fsSL https://blood-lang.org/install.sh | sh
+          export PATH="$HOME/.blood/bin:$PATH"
+          mkdir -p dist
+          blood build --target wasm32-unknown src/main.blood -o dist/blood-lab.wasm
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          cp index.html README.md _site/
+          [ -f dist/blood-lab.wasm ] && cp dist/blood-lab.wasm _site/ || true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

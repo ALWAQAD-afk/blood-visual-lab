@@ -28,7 +28,7 @@ jobs:
         run: |
           curl -fsSL https://blood-lang.org/install.sh | sh
           export PATH="$HOME/.blood/bin:$PATH"
-          blood new blood_lab --lib
+          blood new blood_lab 
           cd blood_lab
           blood build --target wasm32-unknown
           mkdir -p ../dist

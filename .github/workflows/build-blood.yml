@@ -28,8 +28,12 @@ jobs:
         run: |
           curl -fsSL https://blood-lang.org/install.sh | sh
           export PATH="$HOME/.blood/bin:$PATH"
-          mkdir -p dist
-          blood build --target wasm32-unknown src/main.blood -o dist/blood-lab.wasm
+          blood new blood_lab --lib
+          cd blood_lab
+          blood build --target wasm32-unknown
+          mkdir -p ../dist
+          find . -name '*.wasm' -exec cp {} ../dist/blood-lab.wasm \;
+          ls -lh ../dist/ || true
       - name: Prepare site
         run: |
           mkdir -p _site

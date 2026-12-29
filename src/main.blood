@@ -1,0 +1,10 @@
+// وحدة أولية لبناء محرّك Blood Visual Lab إلى WebAssembly
+pub fn lab_version() -> u64 {
+    1
+}
+
+pub fn ray_shade(dist_q8: u64, is_side: bool) -> u64 {
+    let base: u64 = if is_side { 185 } else { 245 }
+    let atten: u64 = dist_q8 / 6
+    if atten >= base { 18 } else { base - atten }
+}

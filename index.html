@@ -28,20 +28,20 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 12px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; }
-    .brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--blood); box-shadow: 0 0 12px var(--blood); }
-    .metrics { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1rem; }
+    .brand .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--blood); box-shadow: 0 0 12px var(--blood); }
+    .metrics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.78rem; }
     .pill {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       color: var(--text);
       white-space: nowrap;
@@ -49,38 +49,51 @@
     }
     .pill strong { color: #fda4af; font-weight: 700; }
     .engine-toggle { display: flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
-    .engine-toggle button { border: 0; background: transparent; color: var(--muted); padding: 5px 11px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+    .engine-toggle button { border: 0; background: transparent; color: var(--muted); padding: 4px 10px; font-size: 0.78rem; cursor: pointer; font-family: inherit; }
     .engine-toggle button.active { background: var(--blood); color: #fff; font-weight: 600; }
     .engine-toggle button:disabled { opacity: 0.45; cursor: not-allowed; }
-    nav.tabs { display: flex; gap: 6px; padding: 10px 16px 0; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; }
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 14px 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
     nav.tabs button {
       border: 1px solid transparent; border-bottom: 0; background: transparent; color: var(--muted);
-      padding: 9px 14px; border-radius: 10px 10px 0 0; font-size: 0.9rem; cursor: pointer; white-space: nowrap; font-family: inherit;
+      padding: 9px 6px; border-radius: 10px 10px 0 0; font-size: 0.88rem; cursor: pointer; font-family: inherit; text-align: center;
     }
-    nav.tabs button.active { background: var(--bg); color: var(--text); border-color: var(--border); font-weight: 600; }
-    main { flex: 1; display: flex; flex-direction: column; padding: 14px 16px; gap: 12px; max-width: 1100px; width: 100%; margin: 0 auto; }
-    .stage { position: relative; width: 100%; height: min(62dvh, 520px); background: #070709; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; touch-action: none; }
+    nav.tabs button.active { background: var(--bg); color: var(--text); border-color: var(--border); font-weight: 700; }
+    main { flex: 1; display: flex; flex-direction: column; padding: 12px 14px; gap: 10px; max-width: 1080px; width: 100%; margin: 0 auto; }
+    .stage { position: relative; width: 100%; height: min(58dvh, 500px); background: #070709; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; touch-action: none; }
     canvas { display: block; width: 100%; height: 100%; }
     .hint {
-      position: absolute; bottom: 10px; right: 12px; background: rgba(11, 11, 14, 0.72); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 8px; font-size: 0.76rem; color: var(--muted); pointer-events: none;
+      position: absolute; bottom: 10px; right: 10px; background: rgba(11, 11, 14, 0.78); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.74rem; color: var(--muted); pointer-events: none;
     }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; font-family: inherit;
+    }
+    .chip.active { border-color: var(--blood); color: #fda4af; background: rgba(225, 29, 72, 0.14); }
     .controls {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end;
     }
-    .field { display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--muted); }
+    .field { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; color: var(--muted); }
     .field span.val { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
     .field input[type="range"] { width: 100%; accent-color: var(--blood); }
     .field input[type="text"] {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 10px; border-radius: 8px; font-family: inherit; font-size: 0.92rem;
+      padding: 8px 10px; border-radius: 8px; font-family: inherit; font-size: 0.9rem;
     }
-    .btn { background: var(--blood); color: #fff; border: 0; padding: 9px 14px; border-radius: 9px; font-family: inherit; font-weight: 600; font-size: 0.86rem; cursor: pointer; }
-    .pad { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pad button { min-width: 44px; height: 36px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-size: 0.9rem; cursor: pointer; user-select: none; }
-    .status-bar { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .btn { background: var(--blood); color: #fff; border: 0; padding: 8px 12px; border-radius: 9px; font-family: inherit; font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+    .btn.secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .status-bar { font-size: 0.76rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex-shrink: 0; }
     .status-dot.ok { background: var(--ok); }
   </style>
 </head>
@@ -88,49 +101,75 @@
   <header>
     <div class="brand"><span class="dot"></span><span>مختبر الدم البصري</span></div>
     <div class="metrics">
-      <div class="pill">الإطارات: <strong id="fps">0</strong> FPS</div>
-      <div class="pill">زمن الإطار: <strong id="ms">0.0</strong> ms</div>
+      <div class="pill"><strong id="fps">0</strong> FPS</div>
+      <div class="pill"><strong id="ms">0.0</strong> ms</div>
       <div class="pill">Wasm: <strong id="wasm-size">غير مبني بعد</strong></div>
       <div class="engine-toggle">
-        <button id="eng-js" class="active">JavaScript</button>
+        <button id="eng-js" class="active">JS</button>
         <button id="eng-wasm" disabled>Blood Wasm</button>
       </div>
     </div>
   </header>
 
   <nav class="tabs">
-    <button data-tab="geometry" class="active">1. الزخارف الهندسية</button>
-    <button data-tab="particles">2. الجسيمات العربية</button>
-    <button data-tab="raycaster">3. مُحرّك البكسلات 3D</button>
+    <button data-tab="particles" class="active">الجسيمات</button>
+    <button data-tab="geometry">الزخارف</button>
+    <button data-tab="flow">التدفّق</button>
   </nav>
 
   <main>
     <div class="stage" id="stage">
       <canvas id="canvas"></canvas>
-      <div class="hint" id="hint">حرّك المنزلقات أو صدّر اللوحة صورةً شفّافة</div>
+      <div class="hint" id="hint">مرّر إصبعك أو الفأرة فوق الحروف</div>
     </div>
 
-    <div class="controls" id="controls-geometry">
+    <div id="controls-particles">
+      <div class="presets" style="margin-bottom:8px;">
+        <button class="chip" data-verse="قِفَا نَبْكِ مِنْ ذِكْرَى">قفا نبك</button>
+        <button class="chip" data-verse="عَلَى قَدْرِ أَهْلِ العَزْمِ">أهل العزم</button>
+        <button class="chip" data-verse="أَنَا الَّذِي نَظَرَ الأَعْمَى">نظر الأعمى</button>
+        <button class="chip" data-verse="الْوَقَّادُ">الوقّاد</button>
+      </div>
+      <div class="controls">
+        <label class="field" style="grid-column: 1 / -1;">
+          <div>النص العربي</div>
+          <div class="row">
+            <input id="pt-text" type="text" value="قِفَا نَبْكِ مِنْ ذِكْرَى" style="flex:1;" />
+            <button class="btn" id="pt-rebuild">تطبيق</button>
+          </div>
+        </label>
+        <label class="field"><div>الكثافة: <span class="val" id="pt-step-val">3</span></div><input id="pt-step" type="range" min="2" max="6" step="1" value="3" /></label>
+        <label class="field"><div>حجم الجسيم: <span class="val" id="pt-size-val">2.0</span></div><input id="pt-size" type="range" min="1" max="4" step="0.5" value="2" /></label>
+        <div class="field">
+          <div>تأثير اللمس</div>
+          <div class="row">
+            <button class="chip active" id="mode-repel">تناثر</button>
+            <button class="chip" id="mode-attract">جذب</button>
+          </div>
+        </div>
+        <div class="field">
+          <div>اللوحة اللونية</div>
+          <div class="row">
+            <button class="chip active" data-pal="blood">دموي</button>
+            <button class="chip" data-pal="gold">ذهبي</button>
+            <button class="chip" data-pal="teal">فيروزي</button>
+          </div>
+        </div>
+        <div class="field"><div>حفظ اللقطة</div><button class="btn secondary" id="pt-export">تصدير PNG</button></div>
+      </div>
+    </div>
+
+    <div class="controls" id="controls-geometry" style="display:none">
       <label class="field"><div>عدد الرؤوس: <span class="val" id="geo-n-val">12</span></div><input id="geo-n" type="range" min="6" max="24" step="1" value="12" /></label>
       <label class="field"><div>عدد الطبقات: <span class="val" id="geo-layers-val">6</span></div><input id="geo-layers" type="range" min="2" max="14" step="1" value="6" /></label>
       <label class="field"><div>سرعة الدوران: <span class="val" id="geo-speed-val">0.4</span></div><input id="geo-speed" type="range" min="0" max="2" step="0.05" value="0.4" /></label>
       <div class="field"><div>تصدير اللوحة</div><button class="btn" id="geo-export">حفظ PNG</button></div>
     </div>
 
-    <div class="controls" id="controls-particles" style="display:none">
-      <label class="field" style="grid-column: span 2;"><div>النص العربي</div><input id="pt-text" type="text" value="قِفَا نَبْكِ مِنْ ذِكْرَى" /></label>
-      <label class="field"><div>كثافة الجسيمات: <span class="val" id="pt-step-val">3</span></div><input id="pt-step" type="range" min="2" max="7" step="1" value="3" /></label>
-      <div class="field"><div>إعادة التشكيل</div><button class="btn" id="pt-rebuild">تطبيق النص</button></div>
-    </div>
-
-    <div class="controls" id="controls-raycaster" style="display:none">
-      <div class="field"><div>أزرار الحركة (أو W A S D)</div>
-        <div class="pad">
-          <button data-key="up">▲</button><button data-key="down">▼</button><button data-key="left">◀</button><button data-key="right">▶</button>
-        </div>
-      </div>
-      <label class="field"><div>دقّة البكسلات الداخلية: <span class="val" id="rc-scale-val">2</span></div><input id="rc-scale" type="range" min="1" max="4" step="1" value="2" /></label>
-      <div class="field"><div>معلومات الرسم</div><div class="pill" id="rc-res">0×0 بكسل برمجي</div></div>
+    <div class="controls" id="controls-flow" style="display:none">
+      <label class="field"><div>عدد الخيوط: <span class="val" id="fl-count-val">700</span></div><input id="fl-count" type="range" min="200" max="1500" step="100" value="700" /></label>
+      <label class="field"><div>السرعة: <span class="val" id="fl-speed-val">2.0</span></div><input id="fl-speed" type="range" min="0.5" max="4" step="0.25" value="2" /></label>
+      <div class="field"><div>إعادة الرسم</div><button class="btn" id="fl-reset">مسح وإعادة</button></div>
     </div>
 
     <div class="status-bar">
@@ -152,7 +191,7 @@
     const statusDot = document.getElementById('status-dot');
     const statusText = document.getElementById('status-text');
 
-    let activeTab = 'geometry', engine = 'js', wasmExports = null;
+    let activeTab = 'particles', engine = 'js', wasmExports = null;
     let width = 640, height = 400, dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pointer = { x: -9999, y: -9999 };
 
@@ -164,6 +203,7 @@
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (activeTab === 'particles') rebuildParticles();
+      if (activeTab === 'flow') initFlow();
     }
     window.addEventListener('resize', resize);
 
@@ -202,16 +242,105 @@
       btn.addEventListener('click', () => {
         activeTab = btn.dataset.tab;
         document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('controls-particles').style.display = activeTab === 'particles' ? 'block' : 'none';
         document.getElementById('controls-geometry').style.display = activeTab === 'geometry' ? 'grid' : 'none';
-        document.getElementById('controls-particles').style.display = activeTab === 'particles' ? 'grid' : 'none';
-        document.getElementById('controls-raycaster').style.display = activeTab === 'raycaster' ? 'grid' : 'none';
-        if (activeTab === 'geometry') hintEl.textContent = 'حرّك المنزلقات أو صدّر اللوحة صورةً شفّافة';
+        document.getElementById('controls-flow').style.display = activeTab === 'flow' ? 'grid' : 'none';
         if (activeTab === 'particles') rebuildParticles();
-        if (activeTab === 'raycaster') hintEl.textContent = 'تحرّك بأزرار الاتجاهات أو مفاتيح W A S D';
+        if (activeTab === 'geometry') hintEl.textContent = 'حرّك المنزلقات أو احفظ اللوحة صورةً شفّافة';
+        if (activeTab === 'flow') { initFlow(); hintEl.textContent = 'المس الشاشة لتوجيه مسارات التدفّق'; }
       });
     });
 
-    // Mode 1: Geometry
+    function savePng(name) {
+      const a = document.createElement('a'); a.download = name; a.href = canvas.toDataURL('image/png'); a.click();
+    }
+
+    // --- MODE 1: ARABIC PARTICLES ---
+    const ptText = document.getElementById('pt-text');
+    const ptStep = document.getElementById('pt-step');
+    const ptSize = document.getElementById('pt-size');
+    const palettes = {
+      blood: ['#fb7185', '#e11d48', '#fde68a'],
+      gold: ['#fde68a', '#f59e0b', '#fef3c7'],
+      teal: ['#5eead4', '#14b8a6', '#e0f2fe']
+    };
+    let currentPal = 'blood', touchMode = 'repel', particles = [];
+
+    ptStep.addEventListener('input', () => { document.getElementById('pt-step-val').textContent = ptStep.value; rebuildParticles(); });
+    ptSize.addEventListener('input', () => { document.getElementById('pt-size-val').textContent = parseFloat(ptSize.value).toFixed(1); });
+    document.getElementById('pt-rebuild').addEventListener('click', rebuildParticles);
+    document.getElementById('pt-export').addEventListener('click', () => savePng('blood-arabic-particles.png'));
+    document.getElementById('mode-repel').addEventListener('click', (e) => {
+      touchMode = 'repel'; e.target.classList.add('active'); document.getElementById('mode-attract').classList.remove('active');
+    });
+    document.getElementById('mode-attract').addEventListener('click', (e) => {
+      touchMode = 'attract'; e.target.classList.add('active'); document.getElementById('mode-repel').classList.remove('active');
+    });
+    document.querySelectorAll('[data-pal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPal = btn.dataset.pal;
+        document.querySelectorAll('[data-pal]').forEach(b => b.classList.toggle('active', b === btn));
+        const colors = palettes[currentPal];
+        for (let i = 0; i < particles.length; i++) particles[i].c = colors[i % colors.length];
+      });
+    });
+    document.querySelectorAll('[data-verse]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ptText.value = btn.dataset.verse;
+        rebuildParticles();
+      });
+    });
+
+    function rebuildParticles() {
+      const text = (ptText.value || 'قِفَا نَبْكِ').trim();
+      const step = parseInt(ptStep.value, 10);
+      const off = document.createElement('canvas'); off.width = width; off.height = height;
+      const octx = off.getContext('2d');
+      octx.fillStyle = '#fff';
+      const fontSize = Math.max(38, Math.min(104, Math.floor(width / Math.max(4.8, text.length * 0.48))));
+      octx.font = `700 ${fontSize}px "Noto Sans Arabic", "Amiri", system-ui, sans-serif`;
+      octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.direction = 'rtl';
+      octx.fillText(text, width / 2, height / 2);
+      const data = octx.getImageData(0, 0, width, height).data;
+      const colors = palettes[currentPal];
+      particles = [];
+      for (let y = 0; y < height; y += step) {
+        for (let x = 0; x < width; x += step) {
+          if (data[(y * width + x) * 4 + 3] > 115) {
+            particles.push({
+              x: x + (Math.random() - 0.5) * 80,
+              y: y + (Math.random() - 0.5) * 80,
+              tx: x, ty: y, vx: 0, vy: 0,
+              c: colors[(x + y) % colors.length]
+            });
+          }
+        }
+      }
+      if (activeTab === 'particles') hintEl.textContent = `الجسيمات الحيّة: ${particles.length.toLocaleString('en-US')}`;
+    }
+
+    function drawParticles() {
+      ctx.fillStyle = 'rgba(7,7,9,0.34)'; ctx.fillRect(0, 0, width, height);
+      const radius2 = 95 * 95, px = pointer.x, py = pointer.y;
+      const sz = parseFloat(ptSize.value);
+      const sign = touchMode === 'repel' ? 1 : -1;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        let ax = (p.tx - p.x) * 0.085, ay = (p.ty - p.y) * 0.085;
+        if (px > -900) {
+          const dx = p.x - px, dy = p.y - py, d2 = dx * dx + dy * dy;
+          if (d2 < radius2 && d2 > 2) {
+            const f = (1 - d2 / radius2) * 10.5 * sign, d = Math.sqrt(d2);
+            ax += (dx / d) * f; ay += (dy / d) * f;
+          }
+        }
+        p.vx = (p.vx + ax) * 0.82; p.vy = (p.vy + ay) * 0.82;
+        p.x += p.vx; p.y += p.vy;
+        ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, sz, sz);
+      }
+    }
+
+    // --- MODE 2: ISLAMIC GEOMETRY ---
     const geoN = document.getElementById('geo-n'), geoLayers = document.getElementById('geo-layers'), geoSpeed = document.getElementById('geo-speed');
     let geoAngle = 0;
     [geoN, geoLayers, geoSpeed].forEach(el => el.addEventListener('input', () => {
@@ -219,15 +348,13 @@
       document.getElementById('geo-layers-val').textContent = geoLayers.value;
       document.getElementById('geo-speed-val').textContent = geoSpeed.value;
     }));
-    document.getElementById('geo-export').addEventListener('click', () => {
-      const a = document.createElement('a'); a.download = 'blood-geometry.png'; a.href = canvas.toDataURL('image/png'); a.click();
-    });
+    document.getElementById('geo-export').addEventListener('click', () => savePng('blood-geometry.png'));
     function drawGeometry(dt) {
       const n = parseInt(geoN.value, 10), layers = parseInt(geoLayers.value, 10), speed = parseFloat(geoSpeed.value);
       geoAngle += dt * speed * 0.45;
       ctx.clearRect(0, 0, width, height);
-      const cx = width / 2, cy = height / 2, maxR = Math.min(width, height) * 0.43;
-      ctx.save(); ctx.translate(cx, cy);
+      ctx.save(); ctx.translate(width / 2, height / 2);
+      const maxR = Math.min(width, height) * 0.43;
       for (let l = 0; l < layers; l++) {
         const frac = (l + 1) / layers, r = maxR * frac;
         const rInner = r * (0.45 + 0.14 * Math.sin(geoAngle * 1.4 + l));
@@ -251,127 +378,55 @@
       ctx.restore();
     }
 
-    // Mode 2: Arabic Particles
-    const ptText = document.getElementById('pt-text'), ptStep = document.getElementById('pt-step');
-    let particles = [];
-    ptStep.addEventListener('input', () => { document.getElementById('pt-step-val').textContent = ptStep.value; });
-    document.getElementById('pt-rebuild').addEventListener('click', rebuildParticles);
-    function rebuildParticles() {
-      const text = (ptText.value || 'قِفَا نَبْكِ').trim();
-      const step = parseInt(ptStep.value, 10);
-      const off = document.createElement('canvas'); off.width = width; off.height = height;
-      const octx = off.getContext('2d');
-      octx.fillStyle = '#fff';
-      const fontSize = Math.max(36, Math.min(96, Math.floor(width / Math.max(5.5, text.length * 0.52))));
-      octx.font = `700 ${fontSize}px "Noto Sans Arabic", "Amiri", system-ui, sans-serif`;
-      octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.direction = 'rtl';
-      octx.fillText(text, width / 2, height / 2);
-      const data = octx.getImageData(0, 0, width, height).data;
-      particles = [];
-      for (let y = 0; y < height; y += step) {
-        for (let x = 0; x < width; x += step) {
-          if (data[(y * width + x) * 4 + 3] > 120) {
-            particles.push({ x: x + (Math.random() - 0.5) * 40, y: y + (Math.random() - 0.5) * 40, tx: x, ty: y, vx: 0, vy: 0, c: Math.random() > 0.25 ? '#fb7185' : '#fde68a' });
-          }
-        }
-      }
-      if (activeTab === 'particles') hintEl.textContent = `عدد الجسيمات الحيّة: ${particles.length.toLocaleString('en-US')} — المس الشاشة للتفاعل`;
-    }
-    function drawParticles() {
-      ctx.fillStyle = 'rgba(7,7,9,0.35)'; ctx.fillRect(0, 0, width, height);
-      const radius2 = 85 * 85, px = pointer.x, py = pointer.y;
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        let ax = (p.tx - p.x) * 0.08, ay = (p.ty - p.y) * 0.08;
-        if (px > -900) {
-          const dx = p.x - px, dy = p.y - py, d2 = dx * dx + dy * dy;
-          if (d2 < radius2 && d2 > 1) {
-            const f = (1 - d2 / radius2) * 9.5, d = Math.sqrt(d2);
-            ax += (dx / d) * f; ay += (dy / d) * f;
-          }
-        }
-        p.vx = (p.vx + ax) * 0.82; p.vy = (p.vy + ay) * 0.82;
-        p.x += p.vx; p.y += p.vy;
-        ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, 2, 2);
-      }
-    }
+    // --- MODE 3: FLOW FIELD ---
+    const flCount = document.getElementById('fl-count'), flSpeed = document.getElementById('fl-speed');
+    let flows = [], flowT = 0;
+    flCount.addEventListener('input', () => { document.getElementById('fl-count-val').textContent = flCount.value; initFlow(); });
+    flSpeed.addEventListener('input', () => { document.getElementById('fl-speed-val').textContent = parseFloat(flSpeed.value).toFixed(2); });
+    document.getElementById('fl-reset').addEventListener('click', initFlow);
 
-    // Mode 3: Software Raycaster
-    const rcScale = document.getElementById('rc-scale'), rcResEl = document.getElementById('rc-res');
-    const map = [
-      [1,1,1,1,1,1,1,1,1,1],
-      [1,0,0,0,0,0,0,0,0,1],
-      [1,0,2,0,0,0,0,2,0,1],
-      [1,0,0,0,1,1,0,0,0,1],
-      [1,0,0,0,0,0,0,0,0,1],
-      [1,0,2,0,0,0,0,2,0,1],
-      [1,0,0,0,0,0,0,0,0,1],
-      [1,1,1,1,1,1,1,1,1,1]
-    ];
-    const player = { x: 2.0, y: 4.5, a: 0 }, keys = { up: false, down: false, left: false, right: false };
-    rcScale.addEventListener('input', () => { document.getElementById('rc-scale-val').textContent = rcScale.value; });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'w' || e.key === 'W' || e.key === 'ArrowUp') keys.up = true;
-      if (e.key === 's' || e.key === 'S' || e.key === 'ArrowDown') keys.down = true;
-      if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') keys.left = true;
-      if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') keys.right = true;
-    });
-    window.addEventListener('keyup', (e) => {
-      if (e.key === 'w' || e.key === 'W' || e.key === 'ArrowUp') keys.up = false;
-      if (e.key === 's' || e.key === 'S' || e.key === 'ArrowDown') keys.down = false;
-      if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') keys.left = false;
-      if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') keys.right = false;
-    });
-    document.querySelectorAll('.pad button').forEach(b => {
-      const k = b.dataset.key;
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); keys[k] = true; });
-      b.addEventListener('pointerup', () => keys[k] = false);
-      b.addEventListener('pointerleave', () => keys[k] = false);
-    });
-    const rcOff = document.createElement('canvas'), rcCtx = rcOff.getContext('2d');
-    let rcImg = null;
-    function drawRaycaster(dt) {
-      const moveSpeed = 2.4 * dt, rotSpeed = 1.9 * dt;
-      if (keys.left) player.a -= rotSpeed; if (keys.right) player.a += rotSpeed;
-      const dx = Math.cos(player.a) * moveSpeed, dy = Math.sin(player.a) * moveSpeed;
-      if (keys.up) { if (map[Math.floor(player.y)]?.[Math.floor(player.x + dx)] === 0) player.x += dx; if (map[Math.floor(player.y + dy)]?.[Math.floor(player.x)] === 0) player.y += dy; }
-      if (keys.down) { if (map[Math.floor(player.y)]?.[Math.floor(player.x - dx)] === 0) player.x -= dx; if (map[Math.floor(player.y - dy)]?.[Math.floor(player.x)] === 0) player.y -= dy; }
-      const scale = parseInt(rcScale.value, 10), rw = Math.max(80, Math.floor(width / scale)), rh = Math.max(60, Math.floor(height / scale));
-      if (rcOff.width !== rw || rcOff.height !== rh) { rcOff.width = rw; rcOff.height = rh; rcImg = rcCtx.createImageData(rw, rh); rcResEl.textContent = `${rw}×${rh} بكسل برمجي`; }
-      const data = rcImg.data, fov = 1.05;
-      for (let x = 0; x < rw; x++) {
-        const rayAngle = (player.a - fov / 2) + (x / rw) * fov, rdx = Math.cos(rayAngle), rdy = Math.sin(rayAngle);
-        let dist = 0, hit = 0, side = false;
-        while (dist < 14 && hit === 0) {
-          dist += 0.035;
-          const tx = player.x + rdx * dist, ty = player.y + rdy * dist, mx = Math.floor(tx), my = Math.floor(ty);
-          const cell = map[my]?.[mx] ?? 1;
-          if (cell > 0) { hit = cell; side = Math.min(tx - mx, 1 - (tx - mx)) < Math.min(ty - my, 1 - (ty - my)); }
-        }
-        const corr = dist * Math.cos(rayAngle - player.a);
-        const wallH = Math.min(rh, Math.floor(rh / Math.max(0.2, corr))), y0 = Math.floor((rh - wallH) / 2), y1 = y0 + wallH;
-        const shade = (engine === 'wasm' && wasmExports && wasmExports.ray_shade)
-          ? Number(wasmExports.ray_shade(BigInt(Math.floor(corr * 256)), side ? 1 : 0))
-          : Math.max(18, (side ? 185 : 245) - corr * 28);
-        const rCol = hit === 2 ? Math.floor(shade) : Math.floor(shade * 0.65);
-        const gCol = hit === 2 ? Math.floor(shade * 0.22) : Math.floor(shade * 0.52);
-        const bCol = hit === 2 ? Math.floor(shade * 0.34) : Math.floor(shade * 0.45);
-        for (let y = 0; y < rh; y++) {
-          const idx = (y * rw + x) * 4;
-          if (y < y0) { const c = 14 + Math.floor((y / Math.max(1, y0)) * 22); data[idx] = c; data[idx+1] = c; data[idx+2] = c+10; data[idx+3] = 255; }
-          else if (y > y1) { const f = 18 + Math.floor(((y - y1) / Math.max(1, rh - y1)) * 28); data[idx] = f; data[idx+1] = f-4; data[idx+2] = f-2; data[idx+3] = 255; }
-          else { data[idx] = rCol; data[idx+1] = gCol; data[idx+2] = bCol; data[idx+3] = 255; }
-        }
+    function initFlow() {
+      ctx.fillStyle = '#070709'; ctx.fillRect(0, 0, width, height);
+      const count = parseInt(flCount.value, 10);
+      flows = [];
+      for (let i = 0; i < count; i++) {
+        flows.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          hue: Math.random() > 0.35 ? 345 : 38
+        });
       }
-      rcCtx.putImageData(rcImg, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(rcOff, 0, 0, width, height);
+    }
+    function drawFlow(dt) {
+      flowT += dt * 0.4;
+      ctx.fillStyle = 'rgba(7,7,9,0.06)'; ctx.fillRect(0, 0, width, height);
+      const spd = parseFloat(flSpeed.value);
+      for (let i = 0; i < flows.length; i++) {
+        const f = flows[i];
+        const ox = f.x, oy = f.y;
+        let angle = Math.sin(f.x * 0.011 + flowT) * Math.cos(f.y * 0.011 - flowT) * Math.PI * 2;
+        if (pointer.x > -900) {
+          const dx = f.x - pointer.x, dy = f.y - pointer.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 140 * 140) angle += Math.atan2(dy, dx) * 0.65;
+        }
+        f.x += Math.cos(angle) * spd;
+        f.y += Math.sin(angle) * spd;
+        if (f.x < 0 || f.x > width || f.y < 0 || f.y > height) {
+          f.x = Math.random() * width; f.y = Math.random() * height; continue;
+        }
+        ctx.strokeStyle = `hsla(${f.hue}, 88%, 62%, 0.55)`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(f.x, f.y); ctx.stroke();
+      }
     }
 
     let last = performance.now(), frameCount = 0, fpsTimer = 0, avgMs = 0;
     function loop(now) {
       const t0 = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (activeTab === 'geometry') drawGeometry(dt);
-      else if (activeTab === 'particles') drawParticles();
-      else drawRaycaster(dt);
+      if (activeTab === 'particles') drawParticles();
+      else if (activeTab === 'geometry') drawGeometry(dt);
+      else drawFlow(dt);
       avgMs = avgMs * 0.9 + (performance.now() - t0) * 0.1; frameCount++; fpsTimer += dt;
       if (fpsTimer >= 0.4) { fpsEl.textContent = Math.round(frameCount / fpsTimer); msEl.textContent = avgMs.toFixed(1); frameCount = 0; fpsTimer = 0; }
       requestAnimationFrame(loop);
